@@ -24,11 +24,20 @@ This extension fixes the JSON parser on `http://192.168.0.1/*` and upgrades the 
 
 ## Installation (Brave / Chrome / Edge)
 
-1. Clone or download this repository locally.
+1. Download the latest `.zip` archive from the [GitHub Releases](https://github.com/jeremylanes/airtel-mifi-ui-fix/releases) page and unzip it (or clone this repository).
 2. Open `brave://extensions` (or `chrome://extensions`).
 3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select this repository folder.
+4. Click **Load unpacked** and select the extracted folder.
 5. Open `http://192.168.0.1/` and log in to your router.
+
+## Automated Release Pipeline
+
+Pushing a semantic version tag matching `manifest.json` (for example `v2.2.1`) triggers [release.yml](.github/workflows/release.yml):
+
+1. Validates `fix.js`, `ui.js`, and verifies `manifest.json` matches the tag version.
+2. Packages `manifest.json`, `fix.js`, `ui.js`, `style.css`, and `LICENSE` into a clean `.zip` archive.
+3. Publishes a GitHub Release with generated release notes and the `.zip` asset.
+4. Optionally uploads and publishes the `.zip` to the Chrome Web Store when the repository secrets `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, and `CWS_REFRESH_TOKEN` are configured.
 
 ## Usage Examples
 

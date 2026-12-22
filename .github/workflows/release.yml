@@ -1,0 +1,79 @@
+name: Release Extension
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JS syntax and manifest
+        run: |
+          node --check fix.js
+          node --check ui.js
+          python3 -c '
+          import json, os, sys
+          tag = os.environ["GITHUB_REF_NAME"]
+          expected = tag.lstrip("v")
+          with open("manifest.json", encoding="utf-8") as f:
+              data = json.load(f)
+          actual = data.get("version")
+          if actual != expected:
+              print(f"manifest.json version ({actual}) does not match tag ({tag})", file=sys.stderr)
+              sys.exit(1)
+          print(f"Validated manifest.json version {actual}")
+          '
+
+      - name: Package extension archive
+        run: |
+          ZIP_NAME="airtel-mifi-ui-fix-${GITHUB_REF_NAME}.zip"
+          zip -r "${ZIP_NAME}" manifest.json fix.js ui.js style.css LICENSE
+          echo "ZIP_NAME=${ZIP_NAME}" >> "${GITHUB_ENV}"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "${ZIP_NAME}" \
+            --title "Airtel MiFi Fix & UI ${GITHUB_REF_NAME}" \
+            --generate-notes
+
+      - name: Publish to Chrome Web Store (if configured)
+        env:
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: |
+          if [ -z "${CWS_EXTENSION_ID}" ] || [ -z "${CWS_CLIENT_ID}" ] || [ -z "${CWS_CLIENT_SECRET}" ] || [ -z "${CWS_REFRESH_TOKEN}" ]; then
+            echo "Chrome Web Store secrets not configured; skipping store publish."
+            exit 0
+          fi
+
+          ACCESS_TOKEN=$(curl -sS -X POST "https://oauth2.googleapis.com/token" \
+            -d "client_id=${CWS_CLIENT_ID}" \
+            -d "client_secret=${CWS_CLIENT_SECRET}" \
+            -d "refresh_token=${CWS_REFRESH_TOKEN}" \
+            -d "grant_type=refresh_token" | python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+
+          curl -sS --fail-with-body \
+            -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+            -H "x-goog-api-version: 2" \
+            -X PUT \
+            -T "${ZIP_NAME}" \
+            "https://www.googleapis.com/upload/chromewebstore/v1.1/items/${CWS_EXTENSION_ID}"
+
+          curl -sS --fail-with-body \
+            -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+            -H "x-goog-api-version: 2" \
+            -H "Content-Length: 0" \
+            -X POST \
+            "https://www.googleapis.com/chromewebstore/v1.1/items/${CWS_EXTENSION_ID}/publish"
