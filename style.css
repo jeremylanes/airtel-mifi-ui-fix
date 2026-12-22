@@ -1091,3 +1091,118 @@ table tbody tr:last-child td {
   border-bottom: 1px solid var(--border-subtle) !important;
   padding-bottom: 14px !important;
 }
+
+/* SMS Filter Bar & Mark-as-Read Button */
+.mifi-row-hidden {
+  display: none !important;
+}
+
+.mifi-btn-secondary {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.12)) !important;
+  background-image: linear-gradient(180deg, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.12)) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
+  box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.3) !important;
+}
+
+.mifi-btn-secondary:hover {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.34), rgba(16, 185, 129, 0.2)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45) !important;
+}
+
+.mifi-filter-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin: 12px 0 4px !important;
+  padding: 10px 14px !important;
+  background: var(--bg-2) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--highlight-top) !important;
+}
+
+.mifi-filter-group {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+.mifi-seg {
+  display: inline-flex !important;
+  padding: 3px !important;
+  gap: 3px !important;
+  background: rgba(5, 7, 13, 0.55) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 9px !important;
+}
+
+.mifi-seg button {
+  padding: 5px 12px !important;
+  border: none !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.18s var(--ease-smooth) !important;
+}
+
+.mifi-seg button:hover {
+  color: var(--text-primary) !important;
+}
+
+.mifi-seg button.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px -3px var(--accent-glow) !important;
+}
+
+.mifi-date-input {
+  height: 32px !important;
+  padding: 4px 10px !important;
+  background: rgba(5, 7, 13, 0.65) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 8px !important;
+  font-size: 12.5px !important;
+  font-family: inherit !important;
+  font-variant-numeric: tabular-nums !important;
+  cursor: pointer !important;
+}
+
+.mifi-date-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+.mifi-reset-btn {
+  padding: 5px 11px !important;
+  height: 32px !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.mifi-reset-btn:hover {
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.mifi-filter-count {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--text-tertiary) !important;
+  font-variant-numeric: tabular-nums !important;
+}

@@ -16,6 +16,13 @@
   let lastUssdInputId = "txt_send_ussd";
   let lastUssdOutput = "";
   let wasWaiting = false;
+  let scheduled = false;
+  let isEnhancing = false;
+
+  const smsFilterState = {
+    status: "all", // "all" | "unread" | "read"
+    date: "", // "YYYY-MM-DD"
+  };
 
   function isOverlayOpen() {
     const loginBox = document.getElementById("loginBox");
@@ -119,25 +126,31 @@
   }
 
   function upgradeSmsBadges() {
-    document.querySelectorAll("#smsListInfo td img").forEach((img) => {
-      if (img.dataset.upgraded) return;
+    document.querySelectorAll("#smsListInfo tr").forEach((tr) => {
+      const img = tr.querySelector("td img");
+      if (!img || img.dataset.upgraded) return;
       const src = img.getAttribute("src") || "";
       const badge = document.createElement("span");
       if (src.includes("unreadSms")) {
         badge.className = "mifi-badge mifi-badge-unread";
-        badge.textContent = "Unread";
+        badge.textContent = "Non lu";
+        tr.dataset.mifiStatus = "unread";
       } else if (src.includes("readedSms")) {
         badge.className = "mifi-badge mifi-badge-read";
-        badge.textContent = "Read";
+        badge.textContent = "Lu";
+        tr.dataset.mifiStatus = "read";
       } else if (src.includes("SendSmsSuccess")) {
         badge.className = "mifi-badge mifi-badge-read";
-        badge.textContent = "Sent";
+        badge.textContent = "Envoyé";
+        tr.dataset.mifiStatus = "read";
       } else if (src.includes("SmssendFailed")) {
         badge.className = "mifi-badge mifi-badge-unread";
-        badge.textContent = "Failed";
+        badge.textContent = "Échec";
+        tr.dataset.mifiStatus = "unread";
       } else if (src.includes("drafts")) {
         badge.className = "mifi-badge mifi-badge-read";
-        badge.textContent = "Draft";
+        badge.textContent = "Brouillon";
+        tr.dataset.mifiStatus = "read";
       } else {
         return;
       }
@@ -145,6 +158,153 @@
       img.replaceWith(badge);
     });
   }
+
+  function extractRowIsoDate(tr) {
+    const timeText = tr.children[2]?.textContent?.trim() || "";
+    const m = timeText.match(/^(\d{2})\/(\d{2})\/(\d{2})/);
+    if (!m) return "";
+    return `20${m[1]}-${m[2]}-${m[3]}`;
+  }
+
+  function updateMarkReadButtonState() {
+    const btn = document.getElementById("mifi_btn_mark_read");
+    if (!btn) return;
+    const checked = document.querySelectorAll("#smsListInfo tr:not(.mifi-row-hidden) .del_checkbox:checked").length;
+    const nextDisplay = checked > 0 ? "inline-flex" : "none";
+    if (btn.style.display !== nextDisplay) btn.style.display = nextDisplay;
+  }
+
+  function applySmsFilters() {
+    const rows = Array.from(document.querySelectorAll("#smsListInfo tr"));
+    const dataRows = rows.filter((tr) => tr.querySelector(".del_checkbox"));
+    let visible = 0;
+
+    dataRows.forEach((tr) => {
+      const status = tr.dataset.mifiStatus || "";
+      const rowDate = extractRowIsoDate(tr);
+
+      const matchStatus =
+        smsFilterState.status === "all" ||
+        (smsFilterState.status === "unread" && status === "unread") ||
+        (smsFilterState.status === "read" && status === "read");
+
+      const matchDate = !smsFilterState.date || rowDate === smsFilterState.date;
+      const show = matchStatus && matchDate;
+
+      if (tr.classList.contains("mifi-row-hidden") === show) {
+        tr.classList.toggle("mifi-row-hidden", !show);
+      }
+      if (!show) {
+        const cb = tr.querySelector(".del_checkbox");
+        if (cb && cb.checked) cb.checked = false;
+      } else {
+        visible++;
+      }
+    });
+
+    const counter = document.getElementById("mifi_filter_count");
+    if (counter) {
+      const nextText = dataRows.length ? `${visible} / ${dataRows.length}` : "";
+      if (counter.textContent !== nextText) counter.textContent = nextText;
+    }
+    const resetBtn = document.getElementById("mifi_filter_reset");
+    if (resetBtn) {
+      const active = smsFilterState.status !== "all" || Boolean(smsFilterState.date);
+      const nextDisplay = active ? "inline-flex" : "none";
+      if (resetBtn.style.display !== nextDisplay) resetBtn.style.display = nextDisplay;
+    }
+    updateMarkReadButtonState();
+  }
+
+  function setupSmsToolbar() {
+    const actionDiv = document.getElementById("DeleteSMSdiv");
+    const smsListDiv = document.getElementById("divSmsList");
+    if (!actionDiv || !smsListDiv) return;
+
+    if (!document.getElementById("mifi_btn_mark_read")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "mifi_btn_mark_read";
+      btn.className = "btn-apply mifi-btn-secondary";
+      btn.textContent = "Marquer comme lu";
+      btn.style.display = "none";
+      btn.addEventListener("click", () => {
+        const ids = Array.from(
+          document.querySelectorAll("#smsListInfo tr:not(.mifi-row-hidden) .del_checkbox:checked")
+        )
+          .map((cb) => cb.closest("tr")?.id)
+          .filter(Boolean);
+        if (!ids.length) return;
+        btn.disabled = true;
+        btn.textContent = "En cours...";
+        window.dispatchEvent(new CustomEvent("mifi:mark-read", { detail: { ids } }));
+      });
+      actionDiv.insertBefore(btn, actionDiv.firstChild);
+    }
+
+    if (!document.getElementById("mifi_sms_filters")) {
+      const bar = document.createElement("div");
+      bar.id = "mifi_sms_filters";
+      bar.className = "mifi-filter-bar";
+      bar.innerHTML = `
+        <div class="mifi-filter-group">
+          <div class="mifi-seg" role="group" aria-label="Filtre lecture">
+            <button type="button" data-status="all" class="${smsFilterState.status === "all" ? "active" : ""}">Tous</button>
+            <button type="button" data-status="unread" class="${smsFilterState.status === "unread" ? "active" : ""}">Non lus</button>
+            <button type="button" data-status="read" class="${smsFilterState.status === "read" ? "active" : ""}">Lus</button>
+          </div>
+          <input type="date" id="mifi_filter_date" class="mifi-date-input" value="${smsFilterState.date}" title="Filtrer par date" />
+          <button type="button" id="mifi_filter_reset" class="mifi-reset-btn" style="display:none;">Effacer</button>
+        </div>
+        <span id="mifi_filter_count" class="mifi-filter-count"></span>
+      `;
+      actionDiv.insertAdjacentElement("afterend", bar);
+
+      bar.querySelectorAll(".mifi-seg button").forEach((b) => {
+        b.addEventListener("click", () => {
+          smsFilterState.status = b.dataset.status;
+          bar.querySelectorAll(".mifi-seg button").forEach((x) => x.classList.toggle("active", x === b));
+          applySmsFilters();
+        });
+      });
+
+      const dateInput = bar.querySelector("#mifi_filter_date");
+      dateInput.addEventListener("change", () => {
+        smsFilterState.date = dateInput.value;
+        applySmsFilters();
+      });
+
+      bar.querySelector("#mifi_filter_reset").addEventListener("click", () => {
+        smsFilterState.status = "all";
+        smsFilterState.date = "";
+        dateInput.value = "";
+        bar.querySelectorAll(".mifi-seg button").forEach((x) => x.classList.toggle("active", x.dataset.status === "all"));
+        applySmsFilters();
+      });
+    }
+
+    const table = document.getElementById("tableSMS");
+    if (table && !table.dataset.mifiCbBound) {
+      table.dataset.mifiCbBound = "1";
+      table.addEventListener("change", (e) => {
+        if (e.target.id === "deleteAllSms") {
+          document.querySelectorAll("#smsListInfo tr.mifi-row-hidden .del_checkbox").forEach((cb) => {
+            cb.checked = false;
+          });
+        }
+        setTimeout(updateMarkReadButtonState, 0);
+      });
+    }
+  }
+
+  window.addEventListener("mifi:mark-read-done", () => {
+    const btn = document.getElementById("mifi_btn_mark_read");
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Marquer comme lu";
+      btn.style.display = "none";
+    }
+  });
 
   function highlightActiveSmsTab() {
     const title = document.getElementById("lt_sms_stcTitle")?.textContent || "";
@@ -156,28 +316,46 @@
     ];
     map.forEach(([id, regex]) => {
       const btn = document.getElementById(id);
-      if (btn) btn.classList.toggle("mifi-tab-active", regex.test(title));
+      if (btn) {
+        const shouldBeActive = regex.test(title);
+        if (btn.classList.contains("mifi-tab-active") !== shouldBeActive) {
+          btn.classList.toggle("mifi-tab-active", shouldBeActive);
+        }
+      }
     });
   }
 
   function enhance() {
-    upgradeNavIcons();
-    upgradeSmsBadges();
-    highlightActiveSmsTab();
-    setupUssdInputs();
-    watchUssdResponses();
+    if (isEnhancing) return;
+    isEnhancing = true;
+    observer.disconnect();
+    try {
+      upgradeNavIcons();
+      upgradeSmsBadges();
+      setupSmsToolbar();
+      applySmsFilters();
+      highlightActiveSmsTab();
+      setupUssdInputs();
+    } finally {
+      isEnhancing = false;
+      if (document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+    }
   }
 
-  const observer = new MutationObserver(() => enhance());
+  function scheduleEnhance() {
+    if (scheduled || isEnhancing) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      enhance();
+    });
+  }
+
+  const observer = new MutationObserver(scheduleEnhance);
   window.addEventListener("DOMContentLoaded", () => {
     enhance();
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-      attributes: true,
-      attributeFilter: ["style", "class"],
-    });
     setInterval(watchUssdResponses, 350);
   });
 })();
