@@ -654,7 +654,10 @@ body {
 
 /* Tactile Buttons */
 .btn-apply,
-.button {
+.button,
+#btn_send_ussd_code,
+#btn_send_recharge_pin,
+#btn_cancel_session {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
