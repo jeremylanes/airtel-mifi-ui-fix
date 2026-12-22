@@ -61,3 +61,7 @@ This extension fixes the JSON parser on `http://192.168.0.1/*` and upgrades the 
 - **Zero permissions requested**: `manifest.json` declares no browser permissions.
 - **Strictly scoped**: Only runs on `http://192.168.0.1/*` and never accesses any other website or tab.
 - **Zero external requests**: No analytics, no CDNs, and no third-party dependencies.
+
+## License
+
+This project is licensed under the GNU General Public License v2.0 (GPL-2.0) — see the [LICENSE](LICENSE) file for details.
