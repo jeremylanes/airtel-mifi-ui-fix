@@ -1,0 +1,621 @@
+:root {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --surface-hover: #273549;
+  --border: #2b384d;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #ef4444;
+  --accent-hover: #dc2626;
+  --accent-soft: rgba(239, 68, 68, 0.14);
+  --success: #22c55e;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+html, body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.liginbox {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  padding: 20px 24px 48px !important;
+  box-sizing: border-box !important;
+}
+
+/* Header & Navigation */
+.header {
+  width: 100% !important;
+  margin: 0 0 24px 0 !important;
+  padding: 14px 20px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+}
+
+.loginArea {
+  position: absolute !important;
+  top: 50% !important;
+  right: 20px !important;
+  transform: translateY(-50%) !important;
+  width: auto !important;
+  z-index: 120 !important;
+}
+
+.loginArea span {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.loginArea a {
+  display: inline-block !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  transition: all 0.15s ease !important;
+}
+
+.loginArea a:hover {
+  color: var(--text) !important;
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+.navigation {
+  display: flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+  padding-right: 210px !important;
+  box-sizing: border-box !important;
+}
+
+.navigation:before, .navigation:after {
+  display: none !important;
+}
+
+.logoWrapper {
+  width: auto !important;
+  float: none !important;
+  flex-shrink: 0 !important;
+}
+
+.logoWrapper img {
+  height: 32px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  background: #ffffff !important;
+  border-radius: 8px !important;
+}
+
+.menu {
+  float: none !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.menu li {
+  float: none !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.menu a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 16px !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text) !important;
+  text-shadow: none !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+.menu a:hover {
+  background: var(--surface-2) !important;
+  color: var(--accent) !important;
+  background-image: none !important;
+}
+
+.menu a img {
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  border-radius: 6px !important;
+}
+
+.menu a h1 {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+.on {
+  border-bottom: none !important;
+  background: var(--accent-soft) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Main 2-column layout */
+.mainColumn {
+  width: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 24px !important;
+}
+
+.mainColumn:before, .mainColumn:after {
+  display: none !important;
+}
+
+.leftBar {
+  width: 230px !important;
+  flex-shrink: 0 !important;
+  float: none !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+}
+
+.leftMenu {
+  text-align: left !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+}
+
+.leftMenu li {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  margin-bottom: 4px !important;
+}
+
+.leftMenu li a {
+  color: var(--text-muted) !important;
+  padding: 10px 14px !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all 0.15s ease !important;
+}
+
+.leftMenu li a:hover {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+}
+
+.leftMenu .left_on a,
+.leftMenu .left_on a:hover {
+  background: var(--accent) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Content area */
+.content {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  float: none !important;
+}
+
+.homeWrapper,
+.homeBox {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 20px 24px !important;
+  background: var(--surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  box-sizing: border-box !important;
+}
+
+.content .title {
+  display: block !important;
+  padding: 10px 16px !important;
+  margin-bottom: 16px !important;
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-left: 4px solid var(--accent) !important;
+  border-radius: var(--radius-sm) !important;
+  text-align: left !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+.content .title:after {
+  display: none !important;
+}
+
+.content label {
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+}
+
+/* Dashboard cards */
+.boxContent {
+  padding: 8px 0 !important;
+}
+
+.operatorWrapper {
+  color: var(--text) !important;
+}
+
+#txtNetworkOperator {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--text) !important;
+}
+
+#txtConnected {
+  font-size: 14px !important;
+  color: var(--success) !important;
+  font-weight: 600 !important;
+}
+
+.timeWrapper {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text) !important;
+  align-items: center !important;
+}
+
+.timeWrapper i {
+  color: var(--accent) !important;
+}
+
+.dashboardList > li {
+  border-top: 1px solid var(--border) !important;
+  align-items: center !important;
+  padding: 18px 12px !important;
+}
+
+.dashboardList h2 {
+  color: var(--text) !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+}
+
+.signal {
+  border-color: var(--border) !important;
+  background: var(--surface-2) !important;
+}
+
+.s_on {
+  background-color: var(--success) !important;
+  border-color: var(--success) !important;
+}
+
+.ConnDevice i {
+  color: var(--text-muted) !important;
+}
+
+#lConnDeviceValue {
+  font-size: 20px !important;
+  height: 42px !important;
+  line-height: 42px !important;
+}
+
+.switchBtn {
+  background-color: #475569 !important;
+  cursor: pointer !important;
+}
+
+.switchBtn_check {
+  background-color: var(--success) !important;
+}
+
+/* Buttons */
+.btn-apply,
+.button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 18px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  background: var(--accent) !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-sm) !important;
+  cursor: pointer !important;
+  margin-right: 6px !important;
+  margin-bottom: 6px !important;
+  transition: background 0.15s ease, transform 0.1s ease !important;
+}
+
+.btn-apply:hover,
+.button:hover {
+  background: var(--accent-hover) !important;
+  background-image: none !important;
+}
+
+.btn-apply:disabled,
+.disBtn {
+  background: var(--surface-2) !important;
+  color: #64748b !important;
+  border-color: var(--border) !important;
+  cursor: not-allowed !important;
+}
+
+/* Secondary tab buttons in SMS page */
+#btn_mDeviceInbox,
+#btn_mSmsOutbox,
+#btn_mSmsDrafts,
+#btn_mSim {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+#btn_mDeviceInbox:hover,
+#btn_mSmsOutbox:hover,
+#btn_mSmsDrafts:hover,
+#btn_mSim:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+/* Inputs, selects, textareas */
+input[type="text"],
+input[type="password"],
+select,
+textarea,
+.textfield,
+.textfield1,
+.textfield2,
+.txtEditBox,
+.sml,
+.sml_time,
+.dhcp_txt {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+select option {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+/* Tables (SMS, devices, etc.) */
+table {
+  width: 100% !important;
+  table-layout: auto !important;
+  border: 1px solid var(--border) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden !important;
+  background-color: var(--surface) !important;
+  margin-top: 12px !important;
+}
+
+table thead th {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 10px 12px !important;
+  border-left: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  line-height: 1.4 !important;
+}
+
+table tbody tr {
+  background-color: var(--surface) !important;
+  transition: background 0.12s ease !important;
+}
+
+table tbody tr:nth-child(2n) {
+  background-color: rgba(30, 41, 59, 0.45) !important;
+}
+
+table tbody tr:hover {
+  background-color: var(--surface-hover) !important;
+}
+
+table td {
+  color: var(--text) !important;
+  border-left: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 12px !important;
+  line-height: 1.45 !important;
+  font-size: 13px !important;
+  background: transparent !important;
+}
+
+#tableSMS td:nth-child(2) {
+  text-align: left !important;
+  word-break: break-word !important;
+}
+
+#divSmsList > div {
+  scrollbar-color: var(--border) var(--surface) !important;
+  scrollbar-width: thin !important;
+}
+
+#divSmsPageNum a {
+  display: inline-block !important;
+  padding: 4px 10px !important;
+  margin-left: 4px !important;
+  border-radius: 6px !important;
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  text-decoration: none !important;
+}
+
+#divSmsPageNum a.pageSelIdx {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+/* SMS detail / compose view */
+#divChosenUser {
+  background-color: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 8px 12px !important;
+  box-sizing: border-box !important;
+}
+
+#txtRecvSmsContent {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+  padding: 14px 16px !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#txtSmsContent {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Device info cards */
+.deviceInfo_all {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 14px !important;
+}
+
+.deviceInfo_all ul li label {
+  color: var(--text-muted) !important;
+}
+
+.deviceInfo_all ul li span {
+  color: var(--text) !important;
+}
+
+/* Modals, Login popup & Wait overlay */
+.showMsgBg {
+  background-color: rgba(2, 6, 23, 0.72) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.loginBox,
+.box1,
+.popUpBox,
+.pleaseWait {
+  background-color: var(--surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  color: var(--text) !important;
+}
+
+#lTitleUAPXC,
+.popUpBox h1,
+.title_box {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 6px 16px !important;
+  font-size: 15px !important;
+}
+
+.popUpBox a.close {
+  background-color: var(--surface) !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--border) !important;
+}
+
+.popUpBox a.close:hover {
+  color: #ffffff !important;
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.box3 {
+  width: 280px !important;
+  color: var(--text) !important;
+}
+
+.box3 label {
+  color: var(--text-muted) !important;
+  text-align: left !important;
+  margin-top: 8px !important;
+}
+
+.box3 input[type="text"],
+.box3 input[type="password"] {
+  width: 100% !important;
+  height: 38px !important;
+  margin-bottom: 8px !important;
+}
+
+.box3 .button {
+  width: 100% !important;
+  margin-top: 12px !important;
+}
+
+.right_align {
+  border-bottom: 1px solid var(--border) !important;
+}
