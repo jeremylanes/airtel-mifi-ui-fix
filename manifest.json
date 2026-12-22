@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Airtel MiFi SMS Fix & UI",
-  "version": "1.1.0",
-  "description": "Fixes invalid JSON control characters and modernizes the UI of the Airtel MiFi router at 192.168.0.1.",
+  "version": "2.0.0",
+  "description": "Fixes invalid JSON control characters and transforms the Airtel MiFi router at 192.168.0.1 into a modern glassmorphism admin console.",
   "content_scripts": [
     {
       "matches": ["http://192.168.0.1/*"],
@@ -13,6 +13,7 @@
     {
       "matches": ["http://192.168.0.1/*"],
       "css": ["style.css"],
+      "js": ["ui.js"],
       "run_at": "document_start"
     }
   ]
